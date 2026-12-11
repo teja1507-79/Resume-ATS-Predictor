@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume ATS Score & Improvement Analyzer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">ATS</div>
+        <div>
+          <h1>Resume ATS Analyzer</h1>
+          <p class="subtitle">Upload your resume to get your ATS compatibility score and exact improvement steps</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="exportJsonBtn" class="btn btn-ghost hidden" type="button">Export JSON Report</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- Left Column: Upload & Targeting -->
+    <section class="panel input-panel" aria-label="Resume Upload and Job Targeting">
+      <div class="panel-header">
+        <h2>1. Upload Resume</h2>
+        <div class="mode-tabs" role="tablist">
+          <button id="tabUpload" class="tab-btn active" type="button" role="tab" aria-selected="true">Upload File</button>
+          <button id="tabPaste" class="tab-btn" type="button" role="tab" aria-selected="false">Paste Text</button>
+        </div>
+      </div>
+
+      <div id="uploadPane">
+        <label id="dropZone" class="drop-zone" for="fileInput">
+          <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md,.rtf" hidden />
+          <div class="drop-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <p class="drop-title">Drag &amp; drop your resume here, or <span>browse</span></p>
+          <p class="drop-hint">Supports PDF, DOCX, TXT, MD, RTF (max 10 MB)</p>
+        </label>
+
+        <div id="selectedFileChip" class="file-chip hidden">
+          <div>
+            <strong id="selectedFileName">resume.pdf</strong>
+            <span id="selectedFileSize" class="muted"></span>
+          </div>
+          <button id="clearFileBtn" class="btn-icon" type="button" aria-label="Remove selected file">&times;</button>
+        </div>
+      </div>
+
+      <div id="pastePane" class="hidden">
+        <label class="field-label" for="resumeTextInput">Paste Resume Plain Text</label>
+        <textarea id="resumeTextInput" rows="10" placeholder="Paste your full resume content here..."></textarea>
+      </div>
+
+      <div class="sample-bar">
+        <span class="muted">Try a sample:</span>
+        <button id="loadStrongSampleBtn" class="btn btn-xs" type="button">Strong Resume</button>
+        <button id="loadWeakSampleBtn" class="btn btn-xs" type="button">Needs-Work Resume</button>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="panel-header">
+        <h2>2. Target Role &amp; Job Description</h2>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="roleSelect">Target Role Profile</label>
+        <select id="roleSelect"></select>
+      </div>
+
+      <div class="field-group">
+        <div class="label-row">
+          <label class="field-label" for="jdInput">Job Description <span class="muted">(optional, recommended)</span></label>
+          <button id="fillSampleJdBtn" class="link-btn" type="button">Insert sample JD</button>
+        </div>
+        <textarea id="jdInput" rows="6" placeholder="Paste the job posting to score exact keyword alignment and spot missing skills..."></textarea>
+      </div>
+
+      <div id="errorBox" class="alert alert-error hidden" role="alert"></div>
+
+      <button id="analyzeBtn" class="btn btn-primary btn-full" type="button">
+        <span id="analyzeBtnText">Analyze ATS Score</span>
+      </button>
+    </section>
+
+    <!-- Right Column: ATS Score & Improvements -->
+    <section class="panel results-panel" aria-label="ATS Analysis Results">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-badge">ATS Score Engine</div>
+        <h2>See what an Applicant Tracking System sees</h2>
+        <p>Upload your resume on the left to get an instant 0–100 ATS score and a prioritized improvement plan across five hiring pillars:</p>
+        <div class="pillar-grid">
+          <div class="pillar-card"><strong>Contact &amp; Header</strong><span>Email, phone, links, and body placement</span></div>
+          <div class="pillar-card"><strong>Structure &amp; Formatting</strong><span>Standard headings, dates, tables, and length</span></div>
+          <div class="pillar-card"><strong>Impact &amp; Metrics</strong><span>Quantified results, %, revenue, and scale</span></div>
+          <div class="pillar-card"><strong>Action Verbs &amp; Clarity</strong><span>Strong openers and passive-phrase cleanup</span></div>
+          <div class="pillar-card"><strong>Keywords &amp; Skills</strong><span>Job description alignment and missing terms</span></div>
+          <div class="pillar-card"><strong>Tech &amp; Communication</strong><span>Stack depth, active voice, and teamwork</span></div>
+          <div class="pillar-card"><strong>Job Opportunities</strong><span>Best-fit roles and target titles for you</span></div>
+        </div>
+      </div>
+
+      <div id="resultsContent" class="hidden">
+        <!-- Score Hero -->
+        <div class="score-hero">
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 140 140" aria-hidden="true">
+              <circle class="gauge-track" cx="70" cy="70" r="58"></circle>
+              <circle id="gaugeProgress" class="gauge-progress" cx="70" cy="70" r="58"></circle>
+            </svg>
+            <div class="gauge-center">
+              <span id="overallScoreValue" class="score-number">0</span>
+              <span class="score-denom">/ 100</span>
+            </div>
+          </div>
+
+          <div class="hero-meta">
+            <div class="grade-row">
+              <span id="gradeBadge" class="grade-badge">B</span>
+              <h2 id="readinessText">ATS Readiness</h2>
+            </div>
+            <p id="heroSubtext" class="muted"></p>
+            <div id="metaChips" class="meta-chips"></div>
+          </div>
+        </div>
+
+        <div id="parserWarningBox" class="alert alert-warn hidden"></div>
+
+        <!-- Category Breakdown -->
+        <div class="section-block">
+          <h3>Category Score Breakdown</h3>
+          <div id="categoriesList" class="categories-list"></div>
+        </div>
+
+        <!-- Technical & Communication Skills -->
+        <div class="section-block">
+          <h3>Technical &amp; Communication Skills</h3>
+          <div id="skillsProfileGrid" class="skills-profile-grid"></div>
+        </div>
+
+        <!-- Matching Job Opportunities -->
+        <div class="section-block">
+          <div class="section-title-row">
+            <h3>Recommended Job Opportunities</h3>
+            <span id="estimatedLevelBadge" class="level-badge">Mid-Level</span>
+          </div>
+          <p id="jobsHeadline" class="muted" style="margin:0 0 10px;"></p>
+          <div id="skillJobLinksBar" class="job-links-banner hidden"></div>
+          <div id="jobOpportunitiesList" class="jobs-grid"></div>
+        </div>
+
+        <!-- Where to Improve -->
+        <div class="section-block">
+          <div class="section-title-row">
+            <h3>Where to Improve</h3>
+            <div id="priorityFilters" class="filter-pills">
+              <button class="pill active" data-priority="all" type="button">All</button>
+              <button class="pill" data-priority="critical" type="button">Critical</button>
+              <button class="pill" data-priority="high" type="button">High</button>
+              <button class="pill" data-priority="medium" type="button">Medium</button>
+              <button class="pill" data-priority="low" type="button">Low</button>
+            </div>
+          </div>
+          <div id="improvementsList" class="improvements-list"></div>
+        </div>
+
+        <!-- Strengths -->
+        <div id="strengthsBlock" class="section-block hidden">
+          <h3>What&rsquo;s Working Well</h3>
+          <ul id="strengthsList" class="strengths-list"></ul>
+        </div>
+
+        <!-- Diagnostics Tabs -->
+        <div class="section-block">
+          <div class="subtabs" role="tablist">
+            <button class="subtab-btn active" data-tab="keywords" type="button">Keywords &amp; Skills</button>
+            <button class="subtab-btn" data-tab="sections" type="button">Sections &amp; Bullets</button>
+            <button class="subtab-btn" data-tab="extracted" type="button">ATS Parsed Text</button>
+          </div>
+
+          <div id="diag-keywords" class="diag-pane"></div>
+          <div id="diag-sections" class="diag-pane hidden"></div>
+          <div id="diag-extracted" class="diag-pane hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

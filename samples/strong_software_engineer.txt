@@ -1,0 +1,26 @@
+Alex Morgan
+Seattle, WA | alex.morgan@example.com | +1 (206) 555-0194 | linkedin.com/in/alex-morgan | github.com/alexmorgan
+
+Summary
+Senior Software Engineer with 6+ years of experience building high-throughput Python and TypeScript backend systems, REST APIs, and cloud-native microservices on AWS and Kubernetes. Focused on latency optimization, automated CI/CD, and reliable distributed architecture.
+
+Work Experience
+Senior Backend Engineer — CloudScale Inc. | Jan 2022 - Present
+- Architected Python and FastAPI microservices handling 120k daily requests, cutting p95 latency by 42%.
+- Migrated PostgreSQL reporting queries to indexed read replicas, reducing database CPU usage by 38% and saving $1,800/month in AWS RDS spend.
+- Automated Docker and Kubernetes CI/CD deployment pipelines with GitHub Actions, increasing release frequency from weekly to 4x daily.
+- Mentored 5 engineers through system design reviews and raised unit testing coverage from 54% to 91%.
+
+Software Engineer — FinPulse Systems | Jun 2019 - Dec 2021
+- Built REST API integrations and asynchronous task workers using Python, Redis, and Docker for 45,000+ active users.
+- Streamlined ETL data pipeline execution from 3 hours to 22 minutes (88% faster) using batch partitioning and SQL query tuning.
+- Collaborated with Agile product teams to deliver 14 customer-facing features with zero critical production regressions.
+
+Skills
+Python, TypeScript, JavaScript, SQL, PostgreSQL, Redis, FastAPI, Docker, Kubernetes, AWS, CI/CD, Git, Linux, REST API, Microservices, System Design, Unit Testing, Agile
+
+Education
+B.S. in Computer Science — University of Washington | 2015 - 2019
+
+Certifications
+AWS Certified Solutions Architect – Associate | 2023

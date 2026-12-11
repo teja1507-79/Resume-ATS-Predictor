@@ -1,0 +1,15 @@
+My Curriculum Vitae
+
+About
+I am a hardworking developer looking for a good opportunity where I can use my coding knowledge and grow with the team.
+
+Experience
+Junior Developer at TechCo
+- Responsible for working on backend code and fixing bugs.
+- Helped with database tasks and participated in team meetings.
+- Worked on some frontend pages when needed by my manager.
+- Assisted with testing features before deployment.
+
+Education
+Bachelor of Technology in Information Technology
+XYZ Institute of Technology
